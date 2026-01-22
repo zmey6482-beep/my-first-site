@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель администратора - Корочки.есть</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <img src="images/icons/image01.webp" width="100px" alt="Профессиональное обучение онлайн"><h1> Корочки.есть</h1>
+                <span class="admin-badge">Администратор</span>
+            </div>
+            <div class="nav-menu">
+                <span class="admin-welcome">Панель управления</span>
+                <a href="index.html" class="nav-link">На сайт</a>
+                <button id="adminLogout" class="btn-outline">Выйти</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content admin-content">
+        <div class="container">
+            <div class="admin-header">
+                <h2>Управление заявками</h2>
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalApplications">0</div>
+                        <div class="stat-label">Всего заявок</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="newApplications">0</div>
+                        <div class="stat-label">Новые</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="inProgressApplications">0</div>
+                        <div class="stat-label">В процессе</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="completedApplications">0</div>
+                        <div class="stat-label">Завершено</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-controls">
+                <div class="filters">
+                    <select id="statusFilter" class="filter-select">
+                        <option value="">Все статусы</option>
+                        <option value="Новая">Новые</option>
+                        <option value="Идет обучение">В процессе</option>
+                        <option value="Обучение завершено">Завершено</option>
+                    </select>
+                    
+                    <select id="courseFilter" class="filter-select">
+                        <option value="">Все курсы</option>
+                        <option value="Основы алгоритмизации и программирования">Алгоритмизация</option>
+                        <option value="Основы веб-дизайна">Веб-дизайн</option>
+                        <option value="Основы проектирования баз данных">Базы данных</option>
+                    </select>
+
+                    <input type="text" id="searchInput" class="search-input" placeholder="Поиск по ФИО или логину...">
+                    
+                    <button id="resetFilters" class="btn-outline">Сбросить</button>
+                </div>
+
+                <div class="pagination-controls">
+                    <span>Показывать по:</span>
+                    <select id="itemsPerPage" class="page-select">
+                        <option value="5">5</option>
+                        <option value="10" selected>10</option>
+                        <option value="20">20</option>
+                        <option value="50">50</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="applications-table-container">
+                <table class="applications-table" id="applicationsTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>ФИО</th>
+                            <th>Логин</th>
+                            <th>Курс</th>
+                            <th>Дата подачи</th>
+                            <th>Начало обучения</th>
+                            <th>Способ оплаты</th>
+                            <th>Статус</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="applicationsTableBody">
+                    </tbody>
+                </table>
+
+                <div class="no-data" id="noApplications" style="display: none;">
+                    <div class="empty-state">
+                        <div class="empty-icon">📊</div>
+                        <h3>Заявки не найдены</h3>
+                        <p>Попробуйте изменить параметры фильтрации</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pagination" id="pagination">
+            </div>
+        </div>
+    </main>
+    <div id="statusModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Изменение статуса заявки</h3>
+                <button class="modal-close" id="closeStatusModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="statusForm">
+                    <input type="hidden" id="statusApplicationId">
+                    
+                    <div class="form-group">
+                        <label class="form-label">Текущая заявка</label>
+                        <div class="application-preview" id="applicationPreview">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newStatus" class="form-label">Новый статус</label>
+                        <select id="newStatus" name="newStatus" class="form-input" required>
+                            <option value="Новая">Новая</option>
+                            <option value="Идет обучение">Идет обучение</option>
+                            <option value="Обучение завершено">Обучение завершено</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Сохранить изменения</button>
+                        <button type="button" class="btn-outline" id="cancelStatusChange">Отмена</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div id="reviewViewModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Отзыв о курсе</h3>
+                <button class="modal-close" id="closeReviewViewModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="reviewContent">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

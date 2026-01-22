@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои заявки - Корочки.есть</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <img src="images/icons/image01.webp" width="100px" alt="Профессиональное обучение онлайн">
+                <h1> Корочки.есть</h1>
+            </div>
+            <div class="nav-menu">
+                <span class="user-welcome" id="userWelcome"></span>
+                <a href="create-application.html" class="nav-link btn-primary">Новая заявка</a>
+                <a href="index.html" class="nav-link">Главная</a>
+                <button id="logoutBtn" class="btn-outline">Выйти</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h2>Мои заявки на обучение</h2>
+                <p>Здесь вы можете просмотреть статус ваших заявок и оставить отзывы</p>
+            </div>
+
+            <div class="applications-container">
+                <div class="applications-list" id="applicationsList">
+                </div>
+
+                <div class="no-applications" id="noApplications" style="display: none;">
+                    <div class="empty-state">
+                        <div class="empty-icon">📝</div>
+                        <h3>У вас пока нет заявок</h3>
+                        <p>Создайте первую заявку на обучение</p>
+                        <a href="create-application.html" class="btn-primary">Создать заявку</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="reviewModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Оставить отзыв</h3>
+                <button class="modal-close" id="closeReviewModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="reviewForm">
+                    <input type="hidden" id="reviewApplicationId">
+                    <div class="form-group">
+                        <label for="reviewRating" class="form-label">Оценка</label>
+                        <div class="rating-stars">
+                            <input type="radio" id="star5" name="rating" value="5">
+                            <label for="star5">★</label>
+                            <input type="radio" id="star4" name="rating" value="4">
+                            <label for="star4">★</label>
+                            <input type="radio" id="star3" name="rating" value="3">
+                            <label for="star3">★</label>
+                            <input type="radio" id="star2" name="rating" value="2">
+                            <label for="star2">★</label>
+                            <input type="radio" id="star1" name="rating" value="1">
+                            <label for="star1">★</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reviewText" class="form-label">Текст отзыва</label>
+                        <textarea id="reviewText" name="reviewText" class="form-input" 
+                                  rows="4" placeholder="Поделитесь вашими впечатлениями от обучения..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary btn-full">Отправить отзыв</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/applications.js"></script>
+</body>
+</html>

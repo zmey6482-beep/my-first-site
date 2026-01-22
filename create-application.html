@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новая заявка - Корочки.есть</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand"><img src="images/icons/image01.webp" width="100px" alt="Профессиональное обучение онлайн">
+                <h1> Корочки.есть</h1>
+            </div>
+            <div class="nav-menu">
+                <a href="applications.html" class="nav-link">Мои заявки</a>
+                <a href="index.html" class="nav-link">Главная</a>
+                <button id="logoutBtn" class="btn-outline">Выйти</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h2>Создание новой заявки</h2>
+                <p>Заполните форму для подачи заявки на обучение</p>
+            </div>
+
+            <div class="application-form-container">
+                <form id="applicationForm" class="application-form">
+                    <div class="form-section">
+                        <h3>Информация о курсе</h3>
+                        
+                        <div class="form-group">
+                            <label for="courseName" class="form-label">Наименование курса*</label>
+                            <select id="courseName" name="courseName" class="form-input" required>
+                                <option value="">Выберите курс</option>
+                                <option value="Основы алгоритмизации и программирования">Основы алгоритмизации и программирования</option>
+                                <option value="Основы веб-дизайна">Основы веб-дизайна</option>
+                                <option value="Основы проектирования баз данных">Основы проектирования баз данных</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="startDate" class="form-label">Желаемая дата начала обучения*</label>
+                            <input type="text" id="startDate" name="startDate" class="form-input" 
+                                   required pattern="\d{2}\.\d{2}\.\d{4}"
+                                   placeholder="ДД.ММ.ГГГГ">
+                            <div class="form-hint">Формат: ДД.ММ.ГГГГ</div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Способ оплаты</h3>
+                        
+                        <div class="payment-methods">
+                            <label class="payment-method">
+                                <input type="radio" name="paymentMethod" value="наличными" required>
+                                <div class="payment-card">
+                                    <div class="payment-icon">💵</div>
+                                    <div class="payment-info">
+                                        <h4>Наличными</h4>
+                                        <p>Оплата при заключении договора</p>
+                                    </div>
+                                </div>
+                            </label>
+                            
+                            <label class="payment-method">
+                                <input type="radio" name="paymentMethod" value="переводом по номеру телефона">
+                                <div class="payment-card">
+                                    <div class="payment-icon"><img src="images/icons/image22-Photoroom.png" width="30px" alt="Профессиональное обучение онлайн"></div>
+                                    <div class="payment-info">
+                                        <h4>Переводом по номеру телефона</h4>
+                                        <p>Банковский перевод по номеру телефона</p>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary btn-large">Отправить заявку</button>
+                        <a href="applications.html" class="btn-outline">Отмена</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+    <div id="successModal" class="modal">
+        <div class="modal-content success-modal">
+            <div class="modal-icon">✅</div>
+            <h3>Заявка успешно создана!</h3>
+            <p>Ваша заявка отправлена на рассмотрение администратору.</p>
+            <div class="modal-actions">
+                <a href="applications.html" class="btn-primary">Перейти к заявкам</a>
+                <button id="createAnother" class="btn-outline">Создать еще одну</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/applications.js"></script>
+</body>
+</html>
